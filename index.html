@@ -11,7 +11,7 @@
     
 <main class="container my-5">
 
-  <h1class="text-center mb-5">API Dashboard</h1>
+  <h1 class="text-center mb-5">API Dashboard</h1>
 
    
 <!-- 1. KATZENBILD -->
@@ -27,9 +27,9 @@
         Hier kannst du ein zufälliges Katzenbild laden.
       </p>
 
-      <button id="cat-button" class="btn btn-olive">
-        Bild laden
-      </button>
+      <button id="cat-button" class="btn btn-olive align-self-start">
+      Bild laden
+    </button>
 
     </div>
   </div>
@@ -79,55 +79,57 @@
 
 </section>
 
-    <!-- 3. WETTER UND 4. STROM-TANKSTELLEN -->
-    <section class="row g-4 mb-5">
+    
+<!-- 3. WETTER UND 4. STROM-TANKSTELLEN -->
+<section class="row g-4 mb-5">
 
-      <!-- Wetter -->
-      <div class="col-12 col-md-6">
-        <div class="border rounded-5 p-4 h-100 d-flex flex-column">
+  <!-- Wetter -->
+  <div class="col-12 col-md-6">
+    <div class="dashboard-box dashboard-pink h-100 d-flex flex-column">
 
-          <h2 class="h4">Aktuelles Wetter</h2>
+      <h2 class="h4">Aktuelles Wetter</h2>
 
-          <div id="weather-data" class="flex-grow-1">
-            <p>Ort: Luzern</p>
-            <p>Temperatur: -- °C</p>
-            <p>Wetter: --</p>
-          </div>
-
-          <button id="weather-button"
-                  class="btn btn-outline-dark mt-4">
-            Wetter laden
-          </button>
-
-        </div>
+      <div id="weather-data" class="flex-grow-1 mt-3">
+        <p>Ort: Zürich, CH</p>
+        <p>Max. Temperatur: -- °C</p>
+        <p>Min. Temperatur: -- °C</p>
+        <p>Niederschlag: -- mm</p>
       </div>
 
-      <!-- Strom-Tankstellen -->
-      <div class="col-12 col-md-6">
-        <div class="border rounded-5 p-4 h-100 d-flex flex-column">
+      <button id="weather-button" class="btn btn-olive mt-4">
+        Wetter laden
+      </button>
 
-          <h2 class="h4">Strom-Tankstellen</h2>
+    </div>
+  </div>
 
-          <div id="charging-stations" class="flex-grow-1">
-            <p>5 Ladestationen in der Nähe von Luzern:</p>
-            <ol>
-              <li>Station 1: --</li>
-              <li>Station 2: --</li>
-              <li>Station 3: --</li>
-              <li>Station 4: --</li>
-              <li>Station 5: --</li>
-            </ol>
-          </div>
+  <!-- Strom-Tankstellen -->
+  <div class="col-12 col-md-6">
+    <div class="dashboard-box h-100 d-flex flex-column">
 
-          <button id="stations-button"
-                  class="btn btn-outline-dark mt-4">
-            Stationen suchen
-          </button>
+      <h2 class="h4">Strom-Tankstellen</h2>
 
-        </div>
+      <div id="charging-stations" class="flex-grow-1 mt-3">
+        <p>5 Ladestationen in der Nähe von Winterthur:</p>
+
+        <ol>
+          <li>Station 1: --</li>
+          <li>Station 2: --</li>
+          <li>Station 3: --</li>
+          <li>Station 4: --</li>
+          <li>Station 5: --</li>
+        </ol>
       </div>
 
-    </section>
+      <button id="stations-button" class="btn btn-olive mt-4">
+        Stationen suchen
+      </button>
+
+    </div>
+  </div>
+
+</section>
+
 
     <!-- 5. KARTE -->
     <section class="mb-5">
