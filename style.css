@@ -69,3 +69,21 @@ h1 {
   margin-bottom: 8px;
 }
 
+
+
+/* Kartenausschnitt */
+.map-area {
+  height: 280px;
+  min-height: 0;
+}
+
+#map-container {
+  width: 100%;
+  background-color: var(--color-cream);
+  border-radius: 18px;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
