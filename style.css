@@ -102,3 +102,11 @@ h1 {
   flex-direction: column;
   gap: 20px;
 }
+
+/* Katzenbild an die Box anpassen */
+#cat-image img {
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 16px;
+}
