@@ -1,0 +1,59 @@
+
+:root {
+  --color-pink: #E9A9BE;
+  --color-olive: #737B4C;
+  --color-cream: #F8F1E9;
+  --color-sage: #D9DDBD;
+  --color-dark: #303426;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+.dashboard-box {
+  background-color: white;
+  border: 1px solid var(--color-sage);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.dashboard-pink {
+  background-color: var(--color-pink);
+}
+
+.dashboard-sage {
+  background-color: var(--color-sage);
+}
+
+.btn-olive {
+  background-color: var(--color-olive);
+  color: white;
+  border: 1px solid var(--color-olive);
+  border-radius: 30px;
+  padding: 10px 24px;
+}
+
+.btn-olive:hover {
+  background-color: var(--color-dark);
+  color: white;
+  border-color: var(--color-dark);
+}
+
+.placeholder-area {
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-area {
+  min-height: 350px;
+}
