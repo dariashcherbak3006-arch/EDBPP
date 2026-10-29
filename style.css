@@ -103,10 +103,21 @@ h1 {
   gap: 20px;
 }
 
-/* Katzenbild an die Box anpassen */
+
+/* Beige Innenbox für Katzenbild */
+#cat-image {
+  padding: 0;
+  min-height: 0;
+  height: auto;
+  flex-grow: 0;
+  overflow: hidden;
+}
+
+/* Katzenbild füllt die beige Box */
 #cat-image img {
-  max-width: 100%;
-  max-height: 300px;
-  object-fit: contain;
-  border-radius: 16px;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 24px;
 }
