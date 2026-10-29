@@ -27,47 +27,52 @@
         Hier kannst du ein zufälliges Katzenbild laden.
       </p>
 
-      <button id="cat-button" class="btn btn-olive align-self-start">
-      Bild laden
-    </button>
+      <button id="cat-button" class="btn btn-olive">
+        Bild laden
+      </button>
 
     </div>
   </div>
 
-  <!-- Bild-Platzhalter -->
+  <!-- Katzenbild mit innerer Box -->
   <div class="col-12 col-md-6">
-    <div id="cat-image"
-         class="dashboard-box dashboard-pink placeholder-area">
-      Hier erscheint dein Katzenbild.
+    <div class="dashboard-box dashboard-pink widget-outer">
+
+      <div id="cat-image"
+           class="widget-inner placeholder-area">
+        Hier erscheint dein Katzenbild.
+      </div>
+
     </div>
   </div>
 
 </section>
-
     
+
 <!-- 2. BITCOIN -->
 <section class="row g-4 mb-5">
 
-  <!-- Diagramm -->
+  <!-- Bitcoin-Diagramm -->
   <div class="col-12 col-md-8">
-    <div id="bitcoin-chart"
-         class="dashboard-box dashboard-sage placeholder-area h-100">
-      Hier erscheint später das Bitcoin-Diagramm.
+    <div class="dashboard-box dashboard-sage widget-outer h-100">
+
+      <div id="bitcoin-chart"
+           class="widget-inner placeholder-area">
+        Hier erscheint später das Bitcoin-Diagramm.
+      </div>
+
     </div>
   </div>
 
-  <!-- Preise und Button -->
+  <!-- Bitcoin-Preis und Button -->
   <div class="col-12 col-md-4">
-    <div class="d-flex flex-column gap-3 h-100">
+    <div class="dashboard-box dashboard-pink widget-outer h-100">
 
-      <div id="bitcoin-price"
-           class="dashboard-box flex-grow-1">
+      <h2 class="h4">Bitcoin-Preis</h2>
 
-        <h2 class="h4">Bitcoin-Preis</h2>
-
+      <div id="bitcoin-price" class="widget-inner">
         <p>USD: --</p>
         <p>CHF: --</p>
-
       </div>
 
       <button id="bitcoin-button" class="btn btn-olive">
@@ -79,54 +84,59 @@
 
 </section>
 
+
     
 <!-- 3. WETTER UND 4. STROM-TANKSTELLEN -->
 <section class="row g-4 mb-5">
+  
+<!-- Wetter -->
+<div class="col-12 col-md-6">
+  <div class="dashboard-box dashboard-pink widget-outer h-100">
 
-  <!-- Wetter -->
-  <div class="col-12 col-md-6">
-    <div class="dashboard-box dashboard-pink h-100 d-flex flex-column">
+    <h2 class="h4">Aktuelles Wetter</h2>
 
-      <h2 class="h4">Aktuelles Wetter</h2>
+    <!-- Innere cremefarbene Box -->
+    <div id="weather-data" class="widget-inner">
+      <p>Ort: Zürich, CH</p>
+      <p>Max. Temperatur: -- °C</p>
+      <p>Min. Temperatur: -- °C</p>
+      <p>Niederschlag: -- mm</p>
+    </div>
 
-      <div id="weather-data" class="flex-grow-1 mt-3">
-        <p>Ort: Zürich, CH</p>
-        <p>Max. Temperatur: -- °C</p>
-        <p>Min. Temperatur: -- °C</p>
-        <p>Niederschlag: -- mm</p>
-      </div>
+    <button id="weather-button" class="btn btn-olive">
+      Wetter laden
+    </button>
 
-      <button id="weather-button" class="btn btn-olive mt-4">
-        Wetter laden
-      </button>
+  </div>
+</div>
+
+  
+<!-- Strom-Tankstellen -->
+<div class="col-12 col-md-6">
+  <div class="dashboard-box dashboard-sage widget-outer h-100">
+
+    <h2 class="h4">Strom-Tankstellen</h2>
+
+    <div id="charging-stations" class="widget-inner">
+
+      <p>5 Ladestationen in der Nähe von Winterthur:</p>
+
+      <ol>
+        <li>Station 1: --</li>
+        <li>Station 2: --</li>
+        <li>Station 3: --</li>
+        <li>Station 4: --</li>
+        <li>Station 5: --</li>
+      </ol>
 
     </div>
+
+    <button id="stations-button" class="btn btn-olive">
+      Stationen suchen
+    </button>
+
   </div>
-
-  <!-- Strom-Tankstellen -->
-  <div class="col-12 col-md-6">
-    <div class="dashboard-box h-100 d-flex flex-column">
-
-      <h2 class="h4">Strom-Tankstellen</h2>
-
-      <div id="charging-stations" class="flex-grow-1 mt-3">
-        <p>5 Ladestationen in der Nähe von Winterthur:</p>
-
-        <ol>
-          <li>Station 1: --</li>
-          <li>Station 2: --</li>
-          <li>Station 3: --</li>
-          <li>Station 4: --</li>
-          <li>Station 5: --</li>
-        </ol>
-      </div>
-
-      <button id="stations-button" class="btn btn-olive mt-4">
-        Stationen suchen
-      </button>
-
-    </div>
-  </div>
+</div>
 
 </section>
 
