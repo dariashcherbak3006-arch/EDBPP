@@ -57,3 +57,15 @@ h1 {
 .map-area {
   min-height: 350px;
 }
+
+/* Wetter und Ladestationen */
+#weather-data,
+#charging-stations {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+#weather-data p {
+  margin-bottom: 8px;
+}
+
