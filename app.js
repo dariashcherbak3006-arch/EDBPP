@@ -163,3 +163,46 @@ $(document).ready(function () {
 
 });
 
+  // Wetterdaten für Zürich laden
+  $("#weather-button").click(function () {
+
+    // Koordinaten von Zürich
+    const LAT = 47.3769;
+    const LON = 8.5417;
+
+    // Ladehinweis anzeigen
+    $("#weather-data").text("Wetterdaten werden geladen...");
+
+    // Open-Meteo API
+    const url =
+      `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&forecast_days=1&timezone=Europe/Zurich`;
+    $.getJSON(url)
+
+      .done(function (data) {
+        // Aktuelle Temperatur
+        const currentTemp = data.current.temperature_2m;
+        // Wetterdaten auslesen
+        const maxTemp = data.daily.temperature_2m_max[0];
+        const minTemp = data.daily.temperature_2m_min[0];
+        const precipitation = data.daily.precipitation_sum[0];
+
+        // Ergebnisse anzeigen
+        $("#weather-data").html(`
+          <p><strong>Ort:</strong> Zürich, CH</p>
+          <p><strong>Aktuelle Temperatur:</strong> ${currentTemp} °C</p>
+          <p><strong>Max. Temperatur:</strong> ${maxTemp} °C</p>
+          <p><strong>Min. Temperatur:</strong> ${minTemp} °C</p>
+          <p><strong>Niederschlag:</strong> ${precipitation} mm</p>
+        `);
+
+      })
+
+      .fail(function () {
+
+        $("#weather-data").text(
+          "Die Wetterdaten konnten nicht geladen werden."
+        );
+
+      });
+
+  });
