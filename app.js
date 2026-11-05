@@ -161,8 +161,6 @@ $(document).ready(function () {
   // Diagramm beim Öffnen der Website laden
     loadBitcoinChart();
 
-});
-
   // Wetterdaten für Zürich laden
   $("#weather-button").click(function () {
 
@@ -206,3 +204,160 @@ $(document).ready(function () {
       });
 
   });
+
+  
+  // Strom-Tankstellen bei Winterthur suchen
+  $("#stations-button").click(function () {
+
+    // Koordinaten von Winterthur
+    const WINT_LAT = 47.4988;
+    const WINT_LON = 8.7237;
+
+    // Ladehinweis anzeigen
+    $("#charging-stations").text(
+      "Ladestationen werden gesucht..."
+    );
+
+    // Schweizer Open-Data API
+    const url =
+      "https://data.geo.admin.ch/ch.bfe.ladestellen-elektromobilitaet/data/ch.bfe.ladestellen-elektromobilitaet_de.json";
+
+    $.getJSON(url)
+
+      .done(function (data) {
+
+        // Entfernung zwischen zwei Koordinaten berechnen
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+
+          const R = 6371; // Erdradius in km
+          const toRad = Math.PI / 180;
+
+          const dLat = (lat2 - lat1) * toRad;
+          const dLon = (lon2 - lon1) * toRad;
+
+          const a =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos(lat1 * toRad) *
+            Math.cos(lat2 * toRad) *
+            Math.sin(dLon / 2) ** 2;
+
+          return 2 * R * Math.atan2(
+            Math.sqrt(a),
+            Math.sqrt(1 - a)
+          );
+        }
+
+        // Standorte mit gültigen Koordinaten auswählen
+        const stations = data.features
+          .filter(function (station) {
+            return station.geometry &&
+              station.geometry.type === "Point" &&
+              Array.isArray(station.geometry.coordinates);
+          })
+          .map(function (station) {
+
+            const lon = station.geometry.coordinates[0];
+            const lat = station.geometry.coordinates[1];
+
+            const distance = calculateDistance(
+              WINT_LAT, WINT_LON, lat, lon
+            );
+
+            return {
+              properties: station.properties || {},
+              distance: distance
+            };
+          });
+
+        // Nach Entfernung sortieren
+        stations.sort(function (a, b) {
+          return a.distance - b.distance;
+        });
+
+        // Die fünf nächsten Ladestationen auswählen
+        const nearest = stations.slice(0, 5);
+
+        // HTML-Liste erstellen
+        const list = $("<ol>");
+
+        // Ladestationen mit Adressen anzeigen
+        nearest.forEach(function (station, index) {
+
+          const p = station.properties;
+
+          // HTML-Beschreibung der Ladestation auslesen
+          const description = $("<div>").html(
+            p.description || ""
+          );
+
+          // Standardwerte
+          let address = "Adresse nicht verfügbar";
+          let network = "Ladestation " + (index + 1);
+
+          // Adresse und Ladenetzwerk aus der Tabelle lesen
+          description.find("tr").each(function () {
+
+            const cells = $(this).find("td");
+
+            const label = cells.eq(0).text().trim();
+            const value = cells.eq(1).text().trim();
+
+            if (label === "Standort") {
+              address = value;
+            }
+
+            if (label === "Ladenetzwerk") {
+              network = value;
+            }
+
+          });
+
+          // Listeneintrag erstellen
+          const item = $("<li>").addClass("mb-3");
+
+          // Ladenetzwerk anzeigen
+          $("<strong>")
+            .text(network)
+            .appendTo(item);
+
+          // Adresse anzeigen
+          $("<div>")
+            .text("Adresse: " + address)
+            .appendTo(item);
+
+          // Entfernung anzeigen
+          $("<div>")
+            .text(
+              "Entfernung: " +
+              station.distance.toFixed(2) +
+              " km"
+            )
+            .appendTo(item);
+
+          // Eintrag zur Liste hinzufügen
+          list.append(item);
+
+        });
+
+        // Ergebnisse in der beigen Box anzeigen
+        $("#charging-stations")
+          .empty()
+          .append(
+            $("<p>").text(
+              "5 Ladestationen in der Nähe von Winterthur:"
+            )
+          )
+          .append(list);
+
+      })
+
+      .fail(function () {
+
+        $("#charging-stations").text(
+          "Die Ladestationen konnten nicht geladen werden."
+        );
+
+      });
+
+  });
+  }); // Ende von document.ready
