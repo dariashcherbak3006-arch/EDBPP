@@ -360,4 +360,162 @@ $(document).ready(function () {
       });
 
   });
+  
+  // Interaktive Karte von Winterthur
+  let map = null;
+
+  $("#map-button").click(function () {
+
+    // Verhindern, dass die Karte mehrfach erstellt wird
+    if (map !== null) {
+      map.invalidateSize();
+      return;
+    }
+
+    // Karte erstellen und auf Winterthur zentrieren
+    map = L.map("map-container").setView(
+      [47.4988, 8.7237],
+      15
+    );
+
+    // Schweizer Karte von swisstopo
+    L.tileLayer(
+      "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg",
+      {
+        maxZoom: 18,
+        attribution: "&copy; swisstopo"
+      }
+    ).addTo(map);
+
+    // Ladestationen aus Schweizer Open Data laden
+    const url =
+      "https://data.geo.admin.ch/ch.bfe.ladestellen-elektromobilitaet/data/ch.bfe.ladestellen-elektromobilitaet_de.json";
+
+    $.getJSON(url)
+
+      .done(function (data) {
+
+        const WINT_LAT = 47.4988;
+        const WINT_LON = 8.7237;
+
+        // Entfernung berechnen
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+
+          const R = 6371;
+          const toRad = Math.PI / 180;
+
+          const dLat = (lat2 - lat1) * toRad;
+          const dLon = (lon2 - lon1) * toRad;
+
+          const a =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos(lat1 * toRad) *
+            Math.cos(lat2 * toRad) *
+            Math.sin(dLon / 2) ** 2;
+
+          return 2 * R * Math.atan2(
+            Math.sqrt(a),
+            Math.sqrt(1 - a)
+          );
+        }
+
+        // Standorte und Entfernungen bestimmen
+        const stations = data.features
+          .filter(function (station) {
+            return station.geometry &&
+              station.geometry.type === "Point" &&
+              Array.isArray(station.geometry.coordinates);
+          })
+          .map(function (station) {
+
+            const lon = station.geometry.coordinates[0];
+            const lat = station.geometry.coordinates[1];
+
+            return {
+              lat: lat,
+              lon: lon,
+              properties: station.properties || {},
+              distance: calculateDistance(
+                WINT_LAT, WINT_LON, lat, lon
+              )
+            };
+          });
+
+        // Fünf nächstgelegene Stationen auswählen
+        stations.sort(function (a, b) {
+          return a.distance - b.distance;
+        });
+
+        const nearest = stations.slice(0, 5);
+
+        // Grenzen für alle Marker sammeln
+        const bounds = [];
+
+        nearest.forEach(function (station, index) {
+
+          // Adresse und Ladenetzwerk auslesen
+          const description = $("<div>").html(
+            station.properties.description || ""
+          );
+
+          let address = "Adresse nicht verfügbar";
+          let network = "Ladestation " + (index + 1);
+
+          description.find("tr").each(function () {
+
+            const cells = $(this).find("td");
+            const label = cells.eq(0).text().trim();
+            const value = cells.eq(1).text().trim();
+
+            if (label === "Standort") {
+              address = value;
+            }
+
+            if (label === "Ladenetzwerk") {
+              network = value;
+            }
+
+          });
+
+          // Popup-Inhalt sicher als HTML-Elemente erstellen
+          const popup = $("<div>");
+
+          $("<strong>").text(network).appendTo(popup);
+
+          $("<div>")
+            .text(address)
+            .appendTo(popup);
+
+          $("<div>")
+            .text(
+              "Entfernung: " +
+              station.distance.toFixed(2) + " km"
+            )
+            .appendTo(popup);
+
+          // Marker auf der Karte platzieren
+          L.marker([station.lat, station.lon])
+            .addTo(map)
+            .bindPopup(popup.html());
+
+          bounds.push([station.lat, station.lon]);
+
+        });
+
+        // Alle fünf Stationen auf der Karte sichtbar machen
+        if (bounds.length > 0) {
+          map.fitBounds(bounds, {
+            padding: [35, 35],
+            maxZoom: 16
+          });
+        }
+
+      })
+
+      .fail(function () {
+        alert("Die Ladestationen konnten nicht geladen werden.");
+      });
+
+  });
+
   }); // Ende von document.ready
