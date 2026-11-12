@@ -568,6 +568,94 @@ $(document).ready(function () {
 
   });
 
+  // Ort auf der Karte suchen
+  $("#map-search-button").click(function () {
+
+    // Ortsname aus dem Eingabefeld lesen
+    const location = $("#map-location").val().trim();
+
+    // Prüfen, ob ein Ort eingegeben wurde
+    if (location === "") {
+      $("#map-search-message").text(
+        "Bitte gib einen Ort ein."
+      );
+      return;
+    }
+
+    $("#map-search-message").text(
+      "Ort wird gesucht..."
+    );
+
+    // Open-Meteo Geocoding API
+    const url =
+      "https://geocoding-api.open-meteo.com/v1/search";
+
+    $.getJSON(url, {
+      name: location,
+      count: 10,
+      language: "de",
+      format: "json"
+    })
+
+      .done(function (data) {
+
+        // Prüfen, ob Ergebnisse vorhanden sind
+        if (!data.results || data.results.length === 0) {
+          $("#map-search-message").text(
+            "Ort wurde nicht gefunden."
+          );
+          return;
+        }
+
+        // Schweizer Orte bevorzugen
+        const place = data.results.find(function (result) {
+          return result.country_code === "CH";
+        });
+
+        if (!place) {
+          $("#map-search-message").text(
+            "Kein passender Ort in der Schweiz gefunden."
+          );
+          return;
+        }
+
+        // Koordinaten des Ortes
+        const lat = place.latitude;
+        const lon = place.longitude;
+
+        // Karte erstellen, falls sie noch nicht geöffnet wurde
+        if (map === null) {
+          $("#map-button").click();
+        }
+
+        // Karte auf den gesuchten Ort zentrieren
+        map.setView([lat, lon], 13);
+
+        // Marker für den gesuchten Ort setzen
+        L.marker([lat, lon])
+          .addTo(map)
+          .bindPopup(
+            $("<div>").text(
+              place.name + ", " + place.country
+            ).html()
+          )
+          .openPopup();
+
+        // Erfolgsmeldung anzeigen
+        $("#map-search-message").text(
+          "Karte wurde auf " + place.name + " zentriert."
+        );
+
+      })
+
+      .fail(function () {
+        $("#map-search-message").text(
+          "Der Ort konnte nicht gesucht werden."
+        );
+      });
+
+  });
+
   }); // Ende von document.ready
 
   // Wetterdiagramm für die nächsten 5 Tage
