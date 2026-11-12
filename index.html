@@ -133,22 +133,34 @@
 
     <h2 class="h4">Strom-Tankstellen</h2>
 
-    <div id="charging-stations" class="widget-inner">
+   <!-- Ergebnisse beider Suchfunktionen -->
+   <div id="charging-stations" class="widget-inner">
+    Hier werden die Ladestationen angezeigt.
+  </div>
 
-      <p>5 Ladestationen in der Nähe von Winterthur:</p>
+  <!-- Bisherige Suche -->
+  <button id="stations-button" class="btn btn-olive">
+    Stationen bei Winterthur suchen
+  </button>
 
-      <ol>
-        <li>Station 1: --</li>
-        <li>Station 2: --</li>
-        <li>Station 3: --</li>
-        <li>Station 4: --</li>
-        <li>Station 5: --</li>
-      </ol>
+  <!-- Neue PLZ-Suche -->
+  <div class="mt-3">
 
-    </div>
+    <label for="postal-code" class="form-label">
+      Ladestationen nach Postleitzahl suchen
+    </label>
 
-    <button id="stations-button" class="btn btn-olive">
-      Stationen suchen
+    <input
+      type="text"
+      id="postal-code"
+      class="form-control"
+      placeholder="z. B. 8400"
+      maxlength="4"
+      inputmode="numeric"
+    >
+    
+    <button id="postal-button" class="btn btn-olive mt-2">
+      Nach PLZ suchen
     </button>
 
   </div>

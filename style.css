@@ -142,3 +142,16 @@ h1 {
   height: 400px;
   margin-top: 15px;
 }
+
+/* PLZ-Eingabefeld */
+#postal-code {
+  background-color: #F8F1E9;
+  border: 1px solid #737B4C;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+#postal-code:focus {
+  border-color: #737B4C;
+  box-shadow: 0 0 0 3px rgba(115, 123, 76, 0.2);
+}

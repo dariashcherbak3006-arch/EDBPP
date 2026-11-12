@@ -206,14 +206,10 @@ $(document).ready(function () {
   });
 
   
-  // Strom-Tankstellen bei Winterthur suchen
-  $("#stations-button").click(function () {
+  
+  // Gemeinsame Funktion: Ladestationen suchen
+  function searchStations(searchLat, searchLon, locationName) {
 
-    // Koordinaten von Winterthur
-    const WINT_LAT = 47.4988;
-    const WINT_LON = 8.7237;
-
-    // Ladehinweis anzeigen
     $("#charging-stations").text(
       "Ladestationen werden gesucht..."
     );
@@ -226,10 +222,10 @@ $(document).ready(function () {
 
       .done(function (data) {
 
-        // Entfernung zwischen zwei Koordinaten berechnen
+        // Entfernung zwischen zwei Orten berechnen
         function calculateDistance(lat1, lon1, lat2, lon2) {
 
-          const R = 6371; // Erdradius in km
+          const R = 6371;
           const toRad = Math.PI / 180;
 
           const dLat = (lat2 - lat1) * toRad;
@@ -247,7 +243,7 @@ $(document).ready(function () {
           );
         }
 
-        // Standorte mit gültigen Koordinaten auswählen
+        // Alle Stationen mit gültigen Koordinaten
         const stations = data.features
           .filter(function (station) {
             return station.geometry &&
@@ -259,13 +255,11 @@ $(document).ready(function () {
             const lon = station.geometry.coordinates[0];
             const lat = station.geometry.coordinates[1];
 
-            const distance = calculateDistance(
-              WINT_LAT, WINT_LON, lat, lon
-            );
-
             return {
               properties: station.properties || {},
-              distance: distance
+              distance: calculateDistance(
+                searchLat, searchLon, lat, lon
+              )
             };
           });
 
@@ -274,31 +268,24 @@ $(document).ready(function () {
           return a.distance - b.distance;
         });
 
-        // Die fünf nächsten Ladestationen auswählen
+        // Fünf nächste Stationen auswählen
         const nearest = stations.slice(0, 5);
 
-        // HTML-Liste erstellen
         const list = $("<ol>");
 
-        // Ladestationen mit Adressen anzeigen
         nearest.forEach(function (station, index) {
 
-          const p = station.properties;
-
-          // HTML-Beschreibung der Ladestation auslesen
           const description = $("<div>").html(
-            p.description || ""
+            station.properties.description || ""
           );
 
-          // Standardwerte
           let address = "Adresse nicht verfügbar";
           let network = "Ladestation " + (index + 1);
 
-          // Adresse und Ladenetzwerk aus der Tabelle lesen
+          // Adresse und Ladenetzwerk auslesen
           description.find("tr").each(function () {
 
             const cells = $(this).find("td");
-
             const label = cells.eq(0).text().trim();
             const value = cells.eq(1).text().trim();
 
@@ -312,39 +299,36 @@ $(document).ready(function () {
 
           });
 
+          // Unnötige Leerzeichen entfernen
+          address = address.replace(/\s+,/g, ",");
+
           // Listeneintrag erstellen
           const item = $("<li>").addClass("mb-3");
 
-          // Ladenetzwerk anzeigen
-          $("<strong>")
-            .text(network)
-            .appendTo(item);
+          $("<strong>").text(network).appendTo(item);
 
-          // Adresse anzeigen
           $("<div>")
             .text("Adresse: " + address)
             .appendTo(item);
 
-          // Entfernung anzeigen
           $("<div>")
             .text(
               "Entfernung: " +
-              station.distance.toFixed(2) +
-              " km"
+              station.distance.toFixed(2) + " km"
             )
             .appendTo(item);
 
-          // Eintrag zur Liste hinzufügen
           list.append(item);
 
         });
 
-        // Ergebnisse in der beigen Box anzeigen
+        // Ergebnisse immer in derselben Box anzeigen
         $("#charging-stations")
           .empty()
           .append(
             $("<p>").text(
-              "5 Ladestationen in der Nähe von Winterthur:"
+              "5 Ladestationen in der Nähe von " +
+              locationName + ":"
             )
           )
           .append(list);
@@ -355,6 +339,72 @@ $(document).ready(function () {
 
         $("#charging-stations").text(
           "Die Ladestationen konnten nicht geladen werden."
+        );
+
+      });
+
+  }
+
+
+  // 1. Bisherige Suche: Winterthur
+  $("#stations-button").click(function () {
+
+    searchStations(
+      47.4988,
+      8.7237,
+      "Winterthur"
+    );
+
+  });
+
+
+  // 2. Neue Suche: Postleitzahl
+  $("#postal-button").click(function () {
+
+    // PLZ aus dem Input-Feld lesen
+    const postalCode = $("#postal-code").val().trim();
+
+    // Prüfen, ob vier Ziffern eingegeben wurden
+    if (!/^\d{4}$/.test(postalCode)) {
+
+      $("#charging-stations").text(
+        "Bitte gib eine gültige vierstellige PLZ ein."
+      );
+
+      return;
+    }
+
+    $("#charging-stations").text(
+      "Postleitzahl wird gesucht..."
+    );
+
+    // API: Koordinaten einer Schweizer PLZ suchen
+    const postalUrl =
+      "https://api.zippopotam.us/ch/" +
+      postalCode;
+
+    $.getJSON(postalUrl)
+
+      .done(function (data) {
+
+        // Koordinaten aus der PLZ-API
+        const place = data.places[0];
+
+        const lat = Number(place.latitude);
+        const lon = Number(place.longitude);
+
+        const locationName =
+          postalCode + " (" + place["place name"] + ")";
+
+        // Gemeinsame Ladestationen-Funktion aufrufen
+        searchStations(lat, lon, locationName);
+
+      })
+
+      .fail(function () {
+
+        $("#charging-stations").text(
+          "Diese Postleitzahl wurde nicht gefunden."
         );
 
       });
