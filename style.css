@@ -136,3 +136,9 @@ h1 {
 #map-container.leaflet-container {
   background-color: var(--color-cream);
 }
+
+#weather-chart {
+  width: 100%;
+  height: 400px;
+  margin-top: 15px;
+}

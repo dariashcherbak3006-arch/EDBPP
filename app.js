@@ -519,3 +519,157 @@ $(document).ready(function () {
   });
 
   }); // Ende von document.ready
+
+  // Wetterdiagramm für die nächsten 5 Tage
+  function loadWeatherChart() {
+
+    // MeteoSwiss Wetterdaten für Zürich
+    const url =
+      "https://api.open-meteo.com/v1/forecast?" +
+      "latitude=47.3769&longitude=8.5417" +
+      "&hourly=temperature_2m,precipitation" +
+      "&models=meteoswiss_icon_ch2" +
+      "&forecast_days=5" +
+      "&timezone=GMT";
+
+    $.getJSON(url)
+
+      .done(function (data) {
+
+        // Wetterdaten aus der API
+        const times = data.hourly.time;
+        const temperatures = data.hourly.temperature_2m;
+        const precipitation = data.hourly.precipitation;
+
+        // Daten für Highcharts vorbereiten
+        const temperatureData = [];
+        const precipitationData = [];
+
+        for (let i = 0; i < times.length; i++) {
+
+          const timestamp = new Date(
+            times[i] + "Z"
+          ).getTime();
+
+          temperatureData.push([
+            timestamp,
+            temperatures[i]
+          ]);
+
+          precipitationData.push([
+            timestamp,
+            precipitation[i]
+          ]);
+        }
+
+        // Diagramm erstellen
+        Highcharts.chart("weather-chart", {
+
+          chart: {
+            backgroundColor: "#F8F1E9",
+            zooming: {
+              type: "x"
+            }
+          },
+
+          title: {
+            text: "Wettervorhersage Zürich",
+            style: {
+              fontSize: "16px",
+              color: "#303426"
+            }
+          },
+
+          subtitle: {
+            text: "Temperatur und Niederschlag – 5 Tage"
+          },
+
+          xAxis: {
+            type: "datetime",
+            tickInterval: 24 * 3600 * 1000,
+            labels: {
+              format: "{value:%d.%m.}"
+            },
+            crosshair: true
+          },
+
+          yAxis: [
+            {
+              title: {
+                text: "Niederschlag (mm)"
+              },
+              min: 0,
+              gridLineWidth: 0
+            },
+            {
+              title: {
+                text: "Temperatur (°C)"
+              },
+              offset: 45,
+              gridLineColor: "#E0DDD5"
+            }
+          ],
+
+          tooltip: {
+            shared: true,
+            xDateFormat: "%d.%m.%Y, %H:%M"
+          },
+
+          plotOptions: {
+            spline: {
+              marker: {
+                enabled: false
+              },
+              lineWidth: 2.5
+            },
+            column: {
+              pointRange: 3600 * 1000,
+              pointPadding: 0.05,
+              groupPadding: 0,
+              borderWidth: 0
+            }
+          },
+
+          series: [
+            {
+              name: "Temperatur",
+              type: "spline",
+              data: temperatureData,
+              color: "#E9A9BE",
+              yAxis: 1,
+              zIndex: 2,
+              tooltip: {
+                valueSuffix: " °C"
+              }
+            },
+            {
+              name: "Niederschlag",
+              type: "column",
+              data: precipitationData,
+              color: "#737B4C",
+              yAxis: 0,
+              zIndex: 1,
+              tooltip: {
+                valueSuffix: " mm"
+              }
+            }
+          ],
+
+          credits: {
+            enabled: false
+          }
+
+        });
+
+      })
+
+      .fail(function () {
+        $("#weather-chart").text(
+          "Die Wettervorhersage konnte nicht geladen werden."
+        );
+      });
+
+  }
+
+  // Wetterdiagramm automatisch laden
+  loadWeatherChart();

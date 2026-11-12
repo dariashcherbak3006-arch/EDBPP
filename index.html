@@ -91,21 +91,34 @@
 <!-- 3. WETTER UND 4. STROM-TANKSTELLEN -->
 <section class="row g-4 mb-5">
   
+
 <!-- Wetter -->
 <div class="col-12 col-md-6">
   <div class="dashboard-box dashboard-pink widget-outer h-100">
 
     <h2 class="h4">Aktuelles Wetter</h2>
 
-    <!-- Innere cremefarbene Box -->
+    <!-- Aktuelle Wetterdaten -->
     <div id="weather-data" class="widget-inner">
       <p>Ort: Zürich, CH</p>
-      <p>Aktuelle Temperatur : --°C</p>
+      <p>Aktuelle Temperatur: -- °C</p>
       <p>Max. Temperatur: -- °C</p>
       <p>Min. Temperatur: -- °C</p>
       <p>Niederschlag: -- mm</p>
     </div>
 
+    <!-- Wetterdiagramm für 5 Tage -->
+    <div class="widget-inner mt-3">
+
+      <h3 class="h6 mb-3">
+        Wettervorhersage für die nächsten 5 Tage
+      </h3>
+
+      <div id="weather-chart"></div>
+
+    </div>
+
+    <!-- Wetter aktualisieren -->
     <button id="weather-button" class="btn btn-olive">
       Wetter laden
     </button>
