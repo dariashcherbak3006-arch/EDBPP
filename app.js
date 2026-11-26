@@ -811,3 +811,20 @@ $(document).ready(function () {
 
   // Wetterdiagramm automatisch laden
   loadWeatherChart();
+
+  // GET-Request: Google-Bildersuche
+  $("#google-button").click(function () {
+
+    // Suchbegriff definieren
+    const animal = "Cute cats images";
+
+    // Google-Bildersuche URL erstellen
+    const url =
+      "https://www.google.com/search?q=" +
+      encodeURIComponent(animal) +
+      "&tbm=isch";
+
+    // Google-Bildersuche in einem neuen Tab öffnen
+    window.open(url, "_blank", "noopener");
+
+  });
