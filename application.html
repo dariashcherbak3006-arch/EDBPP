@@ -65,6 +65,328 @@
 
     <!-- HIER KOMMT UNSER BEWERBUNGSFORMULAR -->
 
+<!-- Bewerbungsformular -->
+<section id="application-section">
+
+  <div class="dashboard-box dashboard-pink p-4">
+
+    <form id="application-form"
+          method="post"
+          enctype="multipart/form-data">
+
+      <!-- 01 Persönliche Angaben -->
+      <fieldset class="widget-inner p-4 mb-4">
+
+        <legend class="h5 mb-4">
+          01 – Persönliche Angaben
+        </legend>
+
+        <!-- Geschlecht -->
+        <div class="mb-3">
+          <label for="gender" class="form-label">
+            Geschlecht
+          </label>
+
+          <select id="gender" name="gender" class="form-select">
+            <option value="">Bitte auswählen</option>
+            <option value="female">Weiblich</option>
+            <option value="male">Männlich</option>
+            <option value="diverse">Divers</option>
+            <option value="none">Keine Angabe</option>
+          </select>
+        </div>
+
+        <!-- Vorname und Nachname -->
+        <div class="row g-3 mb-3">
+
+          <div class="col-12 col-md-6">
+            <label for="first-name" class="form-label">
+              Vorname *
+            </label>
+            <input type="text"
+                   id="first-name"
+                   name="firstName"
+                   class="form-control"
+                   required>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="last-name" class="form-label">
+              Nachname *
+            </label>
+            <input type="text"
+                   id="last-name"
+                   name="lastName"
+                   class="form-control"
+                   required>
+          </div>
+
+        </div>
+
+        <!-- Geburtsdatum -->
+        <div class="mb-3">
+          <label for="birthdate" class="form-label">
+            Geburtsdatum *
+          </label>
+          <input type="date"
+                 id="birthdate"
+                 name="birthdate"
+                 class="form-control"
+                 required>
+        </div>
+
+      </fieldset>
+
+      <!-- HIER KOMMEN ADRESSE UND KONTAKTDATEN -->
+
+<!-- 02 Adresse und Kontaktdaten -->
+<fieldset class="widget-inner p-4 mb-4">
+
+  <legend class="h5 mb-4">
+    02 – Adresse und Kontaktdaten
+  </legend>
+
+  <!-- Strasse und Hausnummer -->
+  <div class="mb-3">
+    <label for="street" class="form-label">
+      Strasse und Nr. *
+    </label>
+
+    <input type="text"
+           id="street"
+           name="street"
+           class="form-control"
+           placeholder="Musterstrasse 12"
+           required>
+  </div>
+
+  <!-- PLZ und Ort -->
+  <div class="row g-3 mb-3">
+
+    <div class="col-4">
+      <label for="postal-code" class="form-label">
+        PLZ *
+      </label>
+
+      <input type="text"
+             id="postal-code"
+             name="postalCode"
+             class="form-control"
+             placeholder="8400"
+             maxlength="4"
+             inputmode="numeric"
+             pattern="[0-9]{4}"
+             required>
+    </div>
+
+    <div class="col-8">
+      <label for="city" class="form-label">
+        Ort *
+      </label>
+
+      <input type="text"
+             id="city"
+             name="city"
+             class="form-control"
+             placeholder="Winterthur"
+             required>
+    </div>
+
+  </div>
+
+  <!-- E-Mail und Handynummer -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-12 col-md-6">
+      <label for="email" class="form-label">
+        E-Mail *
+      </label>
+
+      <input type="email"
+             id="email"
+             name="email"
+             class="form-control"
+             placeholder="name@beispiel.ch"
+             required>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label for="phone" class="form-label">
+        Handynummer *
+      </label>
+
+      <input type="tel"
+             id="phone"
+             name="phone"
+             class="form-control"
+             placeholder="+41 79 123 45 67"
+             required>
+    </div>
+
+  </div>
+
+  <!-- Bevorzugte Kontaktaufnahme -->
+  <fieldset class="mb-3">
+
+    <legend class="fs-6">
+      Bevorzugte Art der Kontaktaufnahme *
+    </legend>
+
+    <div class="form-check form-check-inline">
+
+      <input type="radio"
+             id="contact-email"
+             name="contactMethod"
+             value="email"
+             class="form-check-input"
+             required>
+
+      <label for="contact-email" class="form-check-label">
+        E-Mail
+      </label>
+
+    </div>
+
+    <div class="form-check form-check-inline">
+
+      <input type="radio"
+             id="contact-phone"
+             name="contactMethod"
+             value="phone"
+             class="form-check-input">
+
+      <label for="contact-phone" class="form-check-label">
+        Telefon
+      </label>
+
+    </div>
+
+  </fieldset>
+
+</fieldset>
+
+<!-- HIER KOMMEN BEWERBUNGSUNTERLAGEN -->
+
+<!-- 03 Bewerbungsunterlagen -->
+<fieldset class="widget-inner p-4 mb-4">
+
+  <legend class="h5 mb-4">
+    03 – Bewerbungsunterlagen
+  </legend>
+
+  <!-- Motivationsschreiben -->
+  <div class="mb-3">
+
+    <label for="motivation" class="form-label">
+      Motivationsschreiben *
+    </label>
+
+    <textarea id="motivation"
+              name="motivation"
+              class="form-control"
+              rows="6"
+              placeholder="Warum möchtest du bei uns ein Praktikum machen?"
+              required></textarea>
+
+  </div>
+
+  <!-- Lebenslauf -->
+  <div class="mb-3">
+
+    <label for="cv" class="form-label">
+      Lebenslauf *
+    </label>
+
+    <input type="file"
+           id="cv"
+           name="cv"
+           class="form-control"
+           accept=".pdf,application/pdf"
+           required>
+
+    <div class="form-text">
+      Bitte lade deinen Lebenslauf im PDF-Format hoch.
+    </div>
+
+  </div>
+
+  <!-- Portfolio -->
+  <div class="mb-3">
+
+    <label for="portfolio" class="form-label">
+      Link zum Portfolio (optional)
+    </label>
+
+    <input type="url"
+           id="portfolio"
+           name="portfolio"
+           class="form-control"
+           placeholder="https://mein-portfolio.ch">
+
+  </div>
+
+</fieldset>
+
+<!-- HIER KOMMT DATENSCHUTZ -->
+
+<!-- 04 Datenschutz -->
+<fieldset class="widget-inner p-4 mb-4">
+
+  <legend class="h5 mb-4">
+    04 – Datenschutz
+  </legend>
+
+  <p>
+    Bitte lies unsere
+    <a href="https://www.edoeb.admin.ch/"
+       target="_blank"
+       rel="noopener noreferrer">
+      Datenschutzbestimmungen
+      <i class="bi bi-box-arrow-up-right"
+         aria-hidden="true"></i>
+    </a>.
+  </p>
+
+  <!-- Datenschutz akzeptieren -->
+  <div class="form-check">
+
+    <input type="checkbox"
+           id="privacy"
+           name="privacy"
+           value="accepted"
+           class="form-check-input"
+           required>
+
+    <label for="privacy" class="form-check-label">
+      Ich habe die Datenschutzbestimmungen gelesen
+      und akzeptiere diese. *
+    </label>
+
+  </div>
+
+</fieldset>
+
+<!-- Hinweis zu Pflichtfeldern -->
+<p class="small">* Pflichtfelder</p>
+
+<!-- Absende-Button -->
+<button type="submit" class="btn btn-olive w-100">
+
+  <i class="bi bi-envelope me-2"
+     aria-hidden="true"></i>
+
+  Bewerbung absenden
+
+</button>
+
+
+    </form>
+
+  </div>
+
+</section>
+
+
   </main>
 
   <!-- Bootstrap JavaScript -->

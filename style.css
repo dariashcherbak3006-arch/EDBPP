@@ -174,3 +174,140 @@ h1 {
   font-size: 14px;
   color: #303426;
 }
+
+/* =================================
+   BEWERBUNGSFORMULAR
+   ================================= */
+
+/* Breite und Position des Formulars */
+
+#application-section {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Äussere rosa Box */
+
+#application-section .dashboard-box {
+  border-radius: 30px;
+}
+
+/* Innere Formularbereiche */
+
+#application-form .widget-inner {
+  background-color: #F8F1E9;
+  border-radius: 20px;
+  padding: 25px;
+}
+
+/* Überschriften */
+
+#application-form .widget-inner > legend {
+  font-size: 20px;
+  font-weight: 600;
+  color: #303426;
+  border-bottom: 1px solid #D9DDBD;
+  padding-bottom: 15px;
+}
+
+#application-form legend i {
+  color: #737B4C;
+  margin-right: 8px;
+}
+
+/* Beschriftungen */
+
+#application-form .form-label {
+  font-weight: 500;
+  color: #303426;
+  margin-bottom: 8px;
+}
+
+/* Eingabefelder */
+
+#application-form .form-control,
+#application-form .form-select {
+  background-color: #FFFFFF;
+  border: 1px solid #D9DDBD;
+  border-radius: 12px;
+  padding: 12px;
+  color: #303426;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Eingabefelder beim Anklicken */
+
+#application-form .form-control:focus,
+#application-form .form-select:focus {
+  border-color: #737B4C;
+  box-shadow: 0 0 0 3px rgba(115, 123, 76, 0.2);
+}
+
+/* Platzhalter */
+
+#application-form .form-control::placeholder {
+  color: #777777;
+}
+
+/* Checkbox und Radio-Buttons */
+
+#application-form .form-check-input:checked {
+  background-color: #737B4C;
+  border-color: #737B4C;
+}
+
+#application-form .form-check-input:focus {
+  border-color: #737B4C;
+  box-shadow: 0 0 0 3px rgba(115, 123, 76, 0.2);
+}
+
+/* Motivationsschreiben */
+
+#application-form textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+/* Datenschutz-Link */
+
+#application-form a {
+  color: #737B4C;
+  font-weight: 600;
+}
+
+#application-form a:hover {
+  color: #303426;
+}
+
+/* Absende-Button */
+
+#application-form button[type="submit"] {
+  padding: 15px;
+  font-size: 17px;
+  font-weight: 500;
+  border-radius: 30px;
+  transition: background-color 0.2s;
+}
+
+#application-form button[type="submit"]:hover {
+  background-color: #5B633B;
+  color: #FFFFFF;
+}
+
+/* Anpassung für Smartphones */
+
+@media (max-width: 576px) {
+
+  #application-section .dashboard-box {
+    padding: 12px !important;
+  }
+
+  #application-form .widget-inner {
+    padding: 18px !important;
+  }
+
+  #application-form .widget-inner > legend {
+    font-size: 18px;
+  }
+
+}
